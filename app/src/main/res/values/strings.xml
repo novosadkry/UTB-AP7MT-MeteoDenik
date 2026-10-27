@@ -10,6 +10,7 @@
     </plurals>
     <string name="mesto_nezname">Neznámé město</string>
     <string name="teplota_format">%1$.1f °C</string>
+    <string name="detail_souhrn">%1$s má právě %2$.1f °C</string>
     <string name="teplota_chybi">Teplota není k dispozici</string>
     <string name="poloha_zjistit">Zjistit polohu</string>
     <string name="poloha_vysvetleni">Když povolíte přibližnou polohu, MeteoDeník podle ní najde město, ve kterém právě jste, a ukáže vám jeho počasí, takže ho nemusíte hledat v seznamu. Přesnou polohu nepotřebujeme.</string>
