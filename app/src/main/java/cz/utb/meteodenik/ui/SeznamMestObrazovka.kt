@@ -27,6 +27,7 @@ fun SeznamMestObrazovka() {
                 text = stringResource(R.string.app_name),
                 style = MaterialTheme.typography.headlineSmall
             )
+            PolohaKarta(onPolohaPovolena = {})
             UKAZKOVA_MESTA.forEach { mesto ->
                 Column(
                     modifier = Modifier
