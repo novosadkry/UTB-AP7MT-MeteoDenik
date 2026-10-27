@@ -11,9 +11,11 @@
     <string name="teplota_format">%1$.1f °C</string>
     <string name="teplota_chybi">Teplota není k dispozici</string>
     <string name="poloha_zjistit">Zjistit polohu</string>
-    <string name="poloha_vysvetleni">Přibližnou polohu potřebujeme, abychom vám nabídli počasí ve městě, kde právě jste.</string>
+    <string name="poloha_vysvetleni">Když povolíte přibližnou polohu, MeteoDeník podle ní najde město, ve kterém právě jste, a ukáže vám jeho počasí, takže ho nemusíte hledat v seznamu. Přesnou polohu nepotřebujeme.</string>
     <string name="poloha_pokracovat">Pokračovat</string>
     <string name="poloha_povolena">Poloha je povolena</string>
+    <string name="poloha_souradnice">Šířka %1$.4f°, délka %2$.4f°</string>
+    <string name="poloha_neznama">Poloha zatím není známá, zkuste to za chvíli znovu.</string>
     <string name="poloha_bez_opravneni">Bez oprávnění k poloze vyberte město ručně.</string>
     <string name="otevrit_nastaveni">Otevřít nastavení</string>
 </resources>

@@ -1,8 +1,11 @@
 package cz.utb.meteodenik.ui
 
 import android.Manifest
+import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.location.Location
+import android.location.LocationManager
 import android.net.Uri
 import android.provider.Settings
 import androidx.activity.compose.LocalActivity
@@ -83,8 +86,14 @@ fun PolohaKarta(onPolohaPovolena: () -> Unit) {
 
     Column(modifier = Modifier.padding(16.dp)) {
         when (stav) {
-            StavOpravneni.UDELENO ->
+            StavOpravneni.UDELENO -> {
                 Text(stringResource(R.string.poloha_povolena))
+                val poloha = posledniPoloha(context)
+                Text(
+                    if (poloha == null) stringResource(R.string.poloha_neznama)
+                    else stringResource(R.string.poloha_souradnice, poloha.latitude, poloha.longitude)
+                )
+            }
 
             StavOpravneni.ODMITNUTO_NATRVALO -> {
                 Text(
@@ -118,5 +127,17 @@ fun PolohaKarta(onPolohaPovolena: () -> Unit) {
                 }) { Text(stringResource(R.string.poloha_zjistit)) }
             }
         }
+    }
+}
+
+private fun posledniPoloha(context: Context): Location? {
+    if (ContextCompat.checkSelfPermission(context, OPRAVNENI_POLOHA)
+        != PackageManager.PERMISSION_GRANTED
+    ) return null
+    return try {
+        context.getSystemService(LocationManager::class.java)
+            .getLastKnownLocation(LocationManager.NETWORK_PROVIDER)
+    } catch (e: SecurityException) {
+        null
     }
 }
