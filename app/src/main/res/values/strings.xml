@@ -1,13 +1,14 @@
 <resources>
-    <string name="app_name">MeteoDenik</string>
-    <string name="uvodni_text">Meteo deník — Kryštof Novosad</string>
-    <string name="text_po_kliknuti">Dnes bylo 21 °C a jasno.</string>
-    <string name="akce_zmen_text">Zapsat dnešní počasí</string>
-    <string name="title_activity_detail_mesta">DetailMestaActivity</string>
-    <string name="otevri_detail">Otevřít detail města</string>
+    <string name="app_name">MeteoDeník</string>
+    <string name="title_activity_detail_mesta">Detail města</string>
+    <string name="seznam_titulek_pocet">Moje města — %1$s</string>
+    <plurals name="pocet_zaznamu">
+        <item quantity="one">%1$d záznam</item>
+        <item quantity="few">%1$d záznamy</item>
+        <item quantity="many">%1$d záznamu</item>
+        <item quantity="other">%1$d záznamů</item>
+    </plurals>
     <string name="mesto_nezname">Neznámé město</string>
-    <string name="sdilet_zaznam">Sdílet záznam</string>
-    <string name="sdileny_text">%1$s: %2$.1f °C — zapsáno v MeteoDeníku</string>
     <string name="teplota_format">%1$.1f °C</string>
     <string name="teplota_chybi">Teplota není k dispozici</string>
     <string name="poloha_zjistit">Zjistit polohu</string>

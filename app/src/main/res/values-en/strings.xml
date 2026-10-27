@@ -1,0 +1,20 @@
+<resources>
+    <string name="app_name">Weather Diary</string>
+    <string name="title_activity_detail_mesta">City detail</string>
+    <string name="seznam_titulek_pocet">My cities — %1$s</string>
+    <plurals name="pocet_zaznamu">
+        <item quantity="one">%1$d record</item>
+        <item quantity="other">%1$d records</item>
+    </plurals>
+    <string name="mesto_nezname">Unknown city</string>
+    <string name="teplota_format">%1$.1f °C</string>
+    <string name="teplota_chybi">Temperature is not available</string>
+    <string name="poloha_zjistit">Find my location</string>
+    <string name="poloha_vysvetleni">If you allow approximate location, Weather Diary uses it to find the city you are in and shows you its weather, so you don\'t have to look for it in the list. We don\'t need your precise location.</string>
+    <string name="poloha_pokracovat">Continue</string>
+    <string name="poloha_povolena">Location is allowed</string>
+    <string name="poloha_souradnice">Latitude %1$.4f°, longitude %2$.4f°</string>
+    <string name="poloha_neznama">Location is not known yet, try again in a moment.</string>
+    <string name="poloha_bez_opravneni">Without location permission, pick the city yourself.</string>
+    <string name="otevrit_nastaveni">Open settings</string>
+</resources>
