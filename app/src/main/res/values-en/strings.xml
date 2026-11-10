@@ -1,6 +1,5 @@
 <resources>
     <string name="app_name">Weather Diary</string>
-    <string name="title_activity_detail_mesta">City detail</string>
     <string name="seznam_titulek_pocet">My cities — %1$s</string>
     <plurals name="pocet_zaznamu">
         <item quantity="one">%1$d record</item>
@@ -36,4 +35,5 @@
     </plurals>
     <string name="debug_pocet_mest">Number of cities: %1$d</string>
     <string name="debug_teplota_pozdeji">Temperature will be added in lesson 11</string>
+    <string name="zpet">Back</string>
 </resources>

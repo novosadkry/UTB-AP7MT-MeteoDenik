@@ -1,6 +1,5 @@
 <resources>
     <string name="app_name">MeteoDeník</string>
-    <string name="title_activity_detail_mesta">Detail města</string>
     <string name="seznam_titulek_pocet">Moje města — %1$s</string>
     <plurals name="pocet_zaznamu">
         <item quantity="one">%1$d záznam</item>
@@ -40,4 +39,5 @@
     </plurals>
     <string name="debug_pocet_mest">Počet měst: %1$d</string>
     <string name="debug_teplota_pozdeji">Teplotu doplníme v lekci 11</string>
+    <string name="zpet">Zpět</string>
 </resources>
