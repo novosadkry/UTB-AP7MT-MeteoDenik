@@ -1,5 +1,6 @@
 package cz.utb.meteodenik.ui.mesta
 
+import android.util.Log
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -40,5 +41,10 @@ class MestaViewModel(
 
     fun smazMesto(id: Int) {
         MestaZdroj.smaz(id)
+    }
+
+    override fun onCleared() {
+        super.onCleared()
+        Log.d("Stav", "MestaViewModel onCleared")
     }
 }

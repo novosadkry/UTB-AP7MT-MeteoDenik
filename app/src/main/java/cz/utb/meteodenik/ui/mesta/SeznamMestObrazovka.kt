@@ -238,6 +238,7 @@ private fun SeznamMestObsah(
     pocatecniNazev: String = "",
     pocatecniDuplikat: Boolean = false
 ) {
+    // Rozepsaný text zajímá jen toto pole a ViewModel ho nepotřebuje, rememberSaveable ho uchová i při smrti procesu.
     var rozepsanyNazev by rememberSaveable { mutableStateOf(pocatecniNazev) }
     var jeDuplikat by rememberSaveable { mutableStateOf(pocatecniDuplikat) }
 
