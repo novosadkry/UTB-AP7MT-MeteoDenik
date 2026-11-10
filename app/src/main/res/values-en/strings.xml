@@ -18,4 +18,11 @@
     <string name="poloha_neznama">Location is not known yet, try again in a moment.</string>
     <string name="poloha_bez_opravneni">Without location permission, pick the city yourself.</string>
     <string name="otevrit_nastaveni">Open settings</string>
+    <string name="mesta_titulek">My cities</string>
+    <string name="mesta_prazdno">No cities yet. Add the first one.</string>
+    <string name="mesto_pole_label">City name</string>
+    <string name="mesto_pridat">Add</string>
+    <string name="mesto_teplota">%1$.1f °C</string>
+    <string name="mesto_teplota_neznama">Temperature not known yet</string>
+    <string name="mesto_avatar_popis">City badge</string>
 </resources>

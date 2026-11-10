@@ -20,4 +20,11 @@
     <string name="poloha_neznama">Poloha zatím není známá, zkuste to za chvíli znovu.</string>
     <string name="poloha_bez_opravneni">Bez oprávnění k poloze vyberte město ručně.</string>
     <string name="otevrit_nastaveni">Otevřít nastavení</string>
+    <string name="mesta_titulek">Moje města</string>
+    <string name="mesta_prazdno">Zatím tu není žádné město. Přidejte první.</string>
+    <string name="mesto_pole_label">Název města</string>
+    <string name="mesto_pridat">Přidat</string>
+    <string name="mesto_teplota">%1$.1f °C</string>
+    <string name="mesto_teplota_neznama">Teplotu zatím neznáme</string>
+    <string name="mesto_avatar_popis">Značka města</string>
 </resources>
