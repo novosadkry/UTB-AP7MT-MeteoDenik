@@ -27,4 +27,6 @@
     <string name="mesto_teplota">%1$.1f °C</string>
     <string name="mesto_teplota_neznama">Teplotu zatím neznáme</string>
     <string name="mesto_avatar_popis">Značka města</string>
+    <string name="vizitka_email_popis">E-mail: %1$s</string>
+    <string name="vizitka_avatar_popis">Avatar uživatele %1$s</string>
 </resources>
