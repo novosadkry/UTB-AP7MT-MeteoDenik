@@ -40,4 +40,13 @@
     <string name="debug_pocet_mest">Počet měst: %1$d</string>
     <string name="debug_teplota_pozdeji">Teplotu doplníme v lekci 11</string>
     <string name="zpet">Zpět</string>
+    <string name="chyba_bez_pripojeni">Nejste připojeni k internetu. Zkontrolujte Wi-Fi nebo mobilní data.</string>
+    <string name="chyba_server_neodpovida">Server neodpovídá. Zkuste to prosím za chvíli.</string>
+    <string name="chyba_prilis_mnoho_dotazu">Dosáhli jste limitu dotazů. Zkuste to za minutu.</string>
+    <string name="chyba_pozadavku">Data se nepovedlo načíst. Zkuste město odebrat a přidat znovu.</string>
+    <string name="chyba_serveru">Na straně poskytovatele dat je porucha. Zkuste to později.</string>
+    <string name="chyba_neplatna_odpoved">Server poslal neočekávanou odpověď. Pokud jste na veřejné Wi-Fi, přihlaste se do ní.</string>
+    <string name="chyba_jina_site">Spojení se nepovedlo dokončit.</string>
+    <string name="akce_zkusit_znovu">Zkusit znovu</string>
+    <string name="akce_obnovit">Obnovit</string>
 </resources>

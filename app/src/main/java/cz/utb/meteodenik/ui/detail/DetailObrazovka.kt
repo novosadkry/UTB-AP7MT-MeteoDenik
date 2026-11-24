@@ -41,16 +41,6 @@ private fun DetailObsah(
                 text = mesto?.nazev ?: stringResource(R.string.mesto_nezname),
                 style = MaterialTheme.typography.headlineMedium
             )
-            if (mesto != null) {
-                Text(
-                    text = if (mesto.teplotaC != null) {
-                        stringResource(R.string.teplota_format, mesto.teplotaC)
-                    } else {
-                        stringResource(R.string.mesto_teplota_neznama)
-                    },
-                    style = MaterialTheme.typography.displaySmall
-                )
-            }
             Button(onClick = onZpet, modifier = Modifier.padding(top = 24.dp)) {
                 Text(stringResource(R.string.zpet))
             }
@@ -63,15 +53,7 @@ private fun DetailObsah(
 @Composable
 private fun DetailObsahPreview() {
     MeteoDenikTheme {
-        DetailObsah(mesto = Mesto(id = 2, nazev = "Brno", teplotaC = 23.1), onZpet = {})
-    }
-}
-
-@Preview(name = "Detail — bez teploty", showBackground = true)
-@Composable
-private fun DetailObsahBezTeplotyPreview() {
-    MeteoDenikTheme {
-        DetailObsah(mesto = Mesto(id = 4, nazev = "Otrokovice", teplotaC = null), onZpet = {})
+        DetailObsah(mesto = Mesto(id = 2, nazev = "Brno", sirka = 49.1951, delka = 16.6068), onZpet = {})
     }
 }
 
