@@ -10,6 +10,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -17,6 +18,12 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import cz.utb.meteodenik.R
 import cz.utb.meteodenik.model.Mesto
+import cz.utb.meteodenik.model.MeteoZaznam
+import cz.utb.meteodenik.model.StavPocasi
+import cz.utb.meteodenik.ui.textRes
+import java.time.LocalDateTime
+import java.time.format.DateTimeFormatter
+import java.time.format.FormatStyle
 import cz.utb.meteodenik.ui.theme.MeteoDenikTheme
 
 @Composable
@@ -26,12 +33,13 @@ fun DetailObrazovka(
 ) {
     val stav by viewModel.uiState.collectAsStateWithLifecycle()
 
-    DetailObsah(mesto = stav.mesto, onZpet = onZpet)
+    DetailObsah(mesto = stav.mesto, pocasi = stav.pocasi, onZpet = onZpet)
 }
 
 @Composable
 private fun DetailObsah(
     mesto: Mesto?,
+    pocasi: MeteoZaznam?,
     onZpet: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -41,6 +49,21 @@ private fun DetailObsah(
                 text = mesto?.nazev ?: stringResource(R.string.mesto_nezname),
                 style = MaterialTheme.typography.headlineMedium
             )
+            if (mesto != null && pocasi == null) {
+                Text(stringResource(R.string.teplota_chybi))
+            }
+            if (pocasi != null) {
+                val formatCasu = DateTimeFormatter.ofLocalizedDateTime(FormatStyle.SHORT)
+                    .withLocale(LocalConfiguration.current.locales[0])
+                Text(
+                    text = stringResource(R.string.teplota_format, pocasi.teplotaC),
+                    style = MaterialTheme.typography.displaySmall
+                )
+                Text(stringResource(pocasi.stav.textRes()), style = MaterialTheme.typography.titleMedium)
+                Text(stringResource(R.string.detail_vlhkost, pocasi.vlhkostProcent))
+                Text(stringResource(R.string.detail_vitr, pocasi.rychlostVetruKmH))
+                Text(stringResource(R.string.detail_cas_mereni, pocasi.cas.format(formatCasu)))
+            }
             Button(onClick = onZpet, modifier = Modifier.padding(top = 24.dp)) {
                 Text(stringResource(R.string.zpet))
             }
@@ -53,7 +76,17 @@ private fun DetailObsah(
 @Composable
 private fun DetailObsahPreview() {
     MeteoDenikTheme {
-        DetailObsah(mesto = Mesto(id = 2, nazev = "Brno", sirka = 49.1951, delka = 16.6068), onZpet = {})
+        DetailObsah(
+            mesto = Mesto(id = 2, nazev = "Brno", sirka = 49.1951, delka = 16.6068),
+            pocasi = MeteoZaznam(
+                cas = LocalDateTime.of(2026, 11, 24, 14, 15),
+                teplotaC = 4.3,
+                vlhkostProcent = 81,
+                rychlostVetruKmH = 12.5,
+                stav = StavPocasi.POLOJASNO
+            ),
+            onZpet = {}
+        )
     }
 }
 
@@ -61,6 +94,6 @@ private fun DetailObsahPreview() {
 @Composable
 private fun DetailObsahNeznamePreview() {
     MeteoDenikTheme {
-        DetailObsah(mesto = null, onZpet = {})
+        DetailObsah(mesto = null, pocasi = null, onZpet = {})
     }
 }

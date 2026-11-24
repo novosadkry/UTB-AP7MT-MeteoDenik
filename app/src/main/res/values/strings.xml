@@ -49,4 +49,18 @@
     <string name="chyba_jina_site">Spojení se nepovedlo dokončit.</string>
     <string name="akce_zkusit_znovu">Zkusit znovu</string>
     <string name="akce_obnovit">Obnovit</string>
+    <string name="mesto_pocasi">%1$.1f °C · %2$s</string>
+    <string name="detail_vlhkost">Vlhkost: %1$d %%</string>
+    <string name="detail_vitr">Vítr: %1$.1f km/h</string>
+    <string name="detail_cas_mereni">Změřeno: %1$s</string>
+    <string name="stav_jasno">jasno</string>
+    <string name="stav_polojasno">polojasno</string>
+    <string name="stav_zatazeno">zataženo</string>
+    <string name="stav_mlha">mlha</string>
+    <string name="stav_mrholeni">mrholení</string>
+    <string name="stav_dest">déšť</string>
+    <string name="stav_snezeni">sněžení</string>
+    <string name="stav_prehanky">přeháňky</string>
+    <string name="stav_bourka">bouřka</string>
+    <string name="stav_neznamy">neznámý stav</string>
 </resources>

@@ -45,4 +45,18 @@
     <string name="chyba_jina_site">The connection could not be completed.</string>
     <string name="akce_zkusit_znovu">Try again</string>
     <string name="akce_obnovit">Refresh</string>
+    <string name="mesto_pocasi">%1$.1f °C · %2$s</string>
+    <string name="detail_vlhkost">Humidity: %1$d %%</string>
+    <string name="detail_vitr">Wind: %1$.1f km/h</string>
+    <string name="detail_cas_mereni">Measured: %1$s</string>
+    <string name="stav_jasno">clear</string>
+    <string name="stav_polojasno">partly cloudy</string>
+    <string name="stav_zatazeno">overcast</string>
+    <string name="stav_mlha">fog</string>
+    <string name="stav_mrholeni">drizzle</string>
+    <string name="stav_dest">rain</string>
+    <string name="stav_snezeni">snow</string>
+    <string name="stav_prehanky">showers</string>
+    <string name="stav_bourka">thunderstorm</string>
+    <string name="stav_neznamy">unknown</string>
 </resources>
