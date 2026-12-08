@@ -18,11 +18,13 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import cz.utb.meteodenik.R
+import cz.utb.meteodenik.prace.Planovac
 
 @Composable
 fun SeznamMestObrazovka(
@@ -30,6 +32,7 @@ fun SeznamMestObrazovka(
     viewModel: MestaViewModel = hiltViewModel()
 ) {
     val stav by viewModel.uiState.collectAsStateWithLifecycle()
+    val context = LocalContext.current
 
     Scaffold { insety ->
         Column(modifier = Modifier.padding(insety)) {
@@ -51,6 +54,17 @@ fun SeznamMestObrazovka(
                     TextButton(onClick = { viewModel.obnov(vynutit = true) }) {
                         Text(stringResource(R.string.akce_obnovit))
                     }
+                }
+            }
+            Row(
+                modifier = Modifier.padding(horizontal = 16.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                Button(onClick = { Planovac.naplanujDenniAktualizaci(context) }) {
+                    Text(stringResource(R.string.akce_naplanovat_aktualizaci))
+                }
+                Button(onClick = { Planovac.aktualizujHned(context) }) {
+                    Text(stringResource(R.string.akce_aktualizovat_hned))
                 }
             }
             PridatMesto(

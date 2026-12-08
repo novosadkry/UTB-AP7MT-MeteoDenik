@@ -66,4 +66,6 @@
     <string name="teplota_s_jednotkou">%1$.1f %2$s</string>
     <string name="prepnout_jednotky">°C / °F</string>
     <string name="mesto_nenalezeno">Město se nepodařilo najít.</string>
+    <string name="akce_naplanovat_aktualizaci">Naplánovat aktualizaci</string>
+    <string name="akce_aktualizovat_hned">Aktualizovat hned</string>
 </resources>
