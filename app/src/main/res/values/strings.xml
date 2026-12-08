@@ -70,4 +70,6 @@
     <string name="akce_aktualizovat_hned">Aktualizovat hned</string>
     <string name="historie_nacti">Načti historii</string>
     <string name="historie_chyba">Chyba: %1$s</string>
+    <string name="historie_naplanovat">Naplánovat historii</string>
+    <string name="historie_stav_ulohy">Stav úlohy: %1$s</string>
 </resources>

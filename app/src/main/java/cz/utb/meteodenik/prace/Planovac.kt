@@ -13,6 +13,7 @@ import java.util.concurrent.TimeUnit
 
 object Planovac {
     const val JMENO_DENNI_AKTUALIZACE = "denni-aktualizace"
+    const val JMENO_HISTORIE = "historie-aktualizace"
 
     fun naplanujDenniAktualizaci(context: Context) {
         val podminky = Constraints.Builder()
@@ -47,5 +48,25 @@ object Planovac {
             .build()
 
         WorkManager.getInstance(context).enqueue(pozadavek)
+    }
+
+    fun naplanujHistorii(context: Context, mesto: String) {
+        val pozadavek = PeriodicWorkRequestBuilder<HistorieWorker>(15, TimeUnit.MINUTES)
+            .setInputData(workDataOf(HistorieWorker.KLIC_MESTO to mesto))
+            .setConstraints(
+                Constraints.Builder()
+                    .setRequiredNetworkType(NetworkType.CONNECTED)
+                    .setRequiresBatteryNotLow(true)
+                    .build()
+            )
+            .setBackoffCriteria(BackoffPolicy.EXPONENTIAL, 30, TimeUnit.SECONDS)
+            .addTag("meteo")
+            .build()
+
+        WorkManager.getInstance(context).enqueueUniquePeriodicWork(
+            JMENO_HISTORIE,
+            ExistingPeriodicWorkPolicy.UPDATE,
+            pozadavek
+        )
     }
 }
