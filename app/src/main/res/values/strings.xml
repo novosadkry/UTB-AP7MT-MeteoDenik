@@ -63,4 +63,6 @@
     <string name="stav_prehanky">přeháňky</string>
     <string name="stav_bourka">bouřka</string>
     <string name="stav_neznamy">neznámý stav</string>
+    <string name="teplota_s_jednotkou">%1$.1f %2$s</string>
+    <string name="prepnout_jednotky">°C / °F</string>
 </resources>
