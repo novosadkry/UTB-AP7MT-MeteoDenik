@@ -68,4 +68,6 @@
     <string name="mesto_nenalezeno">Město se nepodařilo najít.</string>
     <string name="akce_naplanovat_aktualizaci">Naplánovat aktualizaci</string>
     <string name="akce_aktualizovat_hned">Aktualizovat hned</string>
+    <string name="historie_nacti">Načti historii</string>
+    <string name="historie_chyba">Chyba: %1$s</string>
 </resources>

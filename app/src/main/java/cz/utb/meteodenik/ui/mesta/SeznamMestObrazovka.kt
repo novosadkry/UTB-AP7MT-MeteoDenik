@@ -72,6 +72,7 @@ fun SeznamMestObrazovka(
                 onPridat = viewModel::pridejMesto,
                 modifier = Modifier.padding(horizontal = 16.dp)
             )
+            HistorieSekce()
             SeznamMestObsah(
                 stav = stav,
                 onZkusitZnovu = { viewModel.obnov(vynutit = true) },

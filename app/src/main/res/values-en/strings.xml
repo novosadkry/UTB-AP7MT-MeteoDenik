@@ -64,4 +64,6 @@
     <string name="mesto_nenalezeno">City not found.</string>
     <string name="akce_naplanovat_aktualizaci">Schedule update</string>
     <string name="akce_aktualizovat_hned">Update now</string>
+    <string name="historie_nacti">Load history</string>
+    <string name="historie_chyba">Error: %1$s</string>
 </resources>
