@@ -5,6 +5,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import cz.utb.meteodenik.data.DuvodSelhani
 import cz.utb.meteodenik.data.MeteoRepository
+import cz.utb.meteodenik.data.VysledekSite
 import cz.utb.meteodenik.data.nastaveni.JednotkaTeploty
 import cz.utb.meteodenik.data.nastaveni.Nastaveni
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -25,7 +26,8 @@ class MestaViewModel @Inject constructor(
 
     private data class StavAkce(
         val nacitaSe: Boolean = false,
-        val chyba: DuvodSelhani? = null
+        val chyba: DuvodSelhani? = null,
+        val mestoNenalezeno: Boolean = false
     )
 
     private val stavAkce = MutableStateFlow(StavAkce())
@@ -35,7 +37,13 @@ class MestaViewModel @Inject constructor(
         nastaveni.jednotka,
         stavAkce
     ) { mesta, jednotka, akce ->
-        MestaUiState(mesta = mesta, jednotka = jednotka, nacitaSe = akce.nacitaSe, chyba = akce.chyba)
+        MestaUiState(
+            mesta = mesta,
+            jednotka = jednotka,
+            nacitaSe = akce.nacitaSe,
+            chyba = akce.chyba,
+            mestoNenalezeno = akce.mestoNenalezeno
+        )
     }.stateIn(
         scope = viewModelScope,
         started = SharingStarted.WhileSubscribed(5_000),
@@ -51,6 +59,28 @@ class MestaViewModel @Inject constructor(
             stavAkce.update { it.copy(nacitaSe = true, chyba = null) }
             val chyba = repository.obnovPocasi(vynutit)
             stavAkce.update { it.copy(nacitaSe = false, chyba = chyba) }
+        }
+    }
+
+    fun pridejMesto(nazev: String) {
+        val dotaz = nazev.trim()
+        if (dotaz.isEmpty()) return
+        viewModelScope.launch {
+            stavAkce.update { it.copy(nacitaSe = true, chyba = null, mestoNenalezeno = false) }
+            when (val vysledek = repository.najdiMesta(dotaz)) {
+                is VysledekSite.Uspech -> {
+                    val nalezene = vysledek.data.firstOrNull()
+                    if (nalezene == null) {
+                        stavAkce.update { it.copy(nacitaSe = false, mestoNenalezeno = true) }
+                    } else {
+                        repository.pridejMesto(nalezene)
+                        val chyba = repository.obnovPocasi()
+                        stavAkce.update { it.copy(nacitaSe = false, chyba = chyba) }
+                    }
+                }
+                is VysledekSite.Selhani ->
+                    stavAkce.update { it.copy(nacitaSe = false, chyba = vysledek.duvod) }
+            }
         }
     }
 

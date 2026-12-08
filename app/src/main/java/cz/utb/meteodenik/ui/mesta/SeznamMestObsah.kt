@@ -46,6 +46,13 @@ fun SeznamMestObsah(
             }
         }
 
+        if (stav.mesta.isEmpty() && !stav.nacitaSe) {
+            Text(
+                text = stringResource(R.string.mesta_prazdno),
+                modifier = Modifier.padding(16.dp)
+            )
+        }
+
         LazyColumn {
             items(stav.mesta, key = { it.mesto.id }) { radek ->
                 MestoKarta(

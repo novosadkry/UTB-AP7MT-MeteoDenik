@@ -8,5 +8,6 @@ data class MestaUiState(
     val mesta: List<MestoSPocasim> = emptyList(),
     val jednotka: JednotkaTeploty = JednotkaTeploty.CELSIUS,
     val nacitaSe: Boolean = false,
-    val chyba: DuvodSelhani? = null
+    val chyba: DuvodSelhani? = null,
+    val mestoNenalezeno: Boolean = false
 )

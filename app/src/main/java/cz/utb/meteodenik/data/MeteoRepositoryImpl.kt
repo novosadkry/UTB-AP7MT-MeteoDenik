@@ -26,9 +26,6 @@ class MeteoRepositoryImpl @Inject constructor(
         dao.sledujMestaSMerenimi().map { radky -> radky.map { it.doDomeny() } }
 
     override suspend fun obnovPocasi(vynutit: Boolean): DuvodSelhani? {
-        if (dao.nactiMesta().isEmpty()) { // DOČASNĚ – dokud nemáte přidávání měst
-            dao.vlozMesto(MestoEntity(nazev = "Zlín", sirka = 49.2265, delka = 17.6683))
-        }
         var prvniChyba: DuvodSelhani? = null
         for (mesto in dao.nactiMesta()) {
             when (val v = bezpecneVolani {

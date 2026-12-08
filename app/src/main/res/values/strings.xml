@@ -65,4 +65,5 @@
     <string name="stav_neznamy">neznámý stav</string>
     <string name="teplota_s_jednotkou">%1$.1f %2$s</string>
     <string name="prepnout_jednotky">°C / °F</string>
+    <string name="mesto_nenalezeno">Město se nepodařilo najít.</string>
 </resources>
