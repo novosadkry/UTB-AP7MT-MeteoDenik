@@ -68,4 +68,7 @@
     <string name="historie_chyba">Error: %1$s</string>
     <string name="historie_naplanovat">Schedule history</string>
     <string name="historie_stav_ulohy">Task state: %1$s</string>
+    <string name="export_csv_popis">Export the diary to CSV and share it</string>
+    <string name="export_chooser">Share Weather Diary export</string>
+    <string name="export_selhal">Export failed</string>
 </resources>

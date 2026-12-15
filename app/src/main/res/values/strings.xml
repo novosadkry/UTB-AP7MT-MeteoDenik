@@ -72,4 +72,7 @@
     <string name="historie_chyba">Chyba: %1$s</string>
     <string name="historie_naplanovat">Naplánovat historii</string>
     <string name="historie_stav_ulohy">Stav úlohy: %1$s</string>
+    <string name="export_csv_popis">Exportovat deník do CSV a sdílet</string>
+    <string name="export_chooser">Sdílet export MeteoDeníku</string>
+    <string name="export_selhal">Export se nepovedl</string>
 </resources>

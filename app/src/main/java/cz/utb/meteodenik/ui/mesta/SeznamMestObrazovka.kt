@@ -47,7 +47,8 @@ fun SeznamMestObrazovka(
                     text = stringResource(R.string.mesta_titulek),
                     style = MaterialTheme.typography.headlineSmall
                 )
-                Row {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    TlacitkoExportCsv(mesta = stav.mesta)
                     TextButton(onClick = viewModel::prepniJednotku) {
                         Text(stringResource(R.string.prepnout_jednotky))
                     }
