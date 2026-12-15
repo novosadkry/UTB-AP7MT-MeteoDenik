@@ -75,4 +75,6 @@
     <string name="export_csv_popis">Exportovat deník do CSV a sdílet</string>
     <string name="export_chooser">Sdílet export MeteoDeníku</string>
     <string name="export_selhal">Export se nepovedl</string>
+    <string name="vyber_obrazek">Vybrat obrázek města</string>
+    <string name="obrazek_mesta">Obrázek města</string>
 </resources>

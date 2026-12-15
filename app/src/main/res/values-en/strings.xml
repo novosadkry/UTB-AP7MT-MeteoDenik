@@ -71,4 +71,6 @@
     <string name="export_csv_popis">Export the diary to CSV and share it</string>
     <string name="export_chooser">Share Weather Diary export</string>
     <string name="export_selhal">Export failed</string>
+    <string name="vyber_obrazek">Choose city picture</string>
+    <string name="obrazek_mesta">City picture</string>
 </resources>

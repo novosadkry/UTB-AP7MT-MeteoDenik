@@ -9,6 +9,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
@@ -32,8 +33,19 @@ fun DetailObrazovka(
     viewModel: DetailViewModel = hiltViewModel()
 ) {
     val stav by viewModel.uiState.collectAsStateWithLifecycle()
+    val obrazekVm: ObrazekMestaViewModel = hiltViewModel()
+    val mestoId = stav.mesto?.id
 
-    DetailObsah(mesto = stav.mesto, pocasi = stav.pocasi, onZpet = onZpet)
+    DetailObsah(mesto = stav.mesto, pocasi = stav.pocasi, onZpet = onZpet) {
+        if (mestoId != null) {
+            val adresa by remember(mestoId) { obrazekVm.adresa(mestoId) }
+                .collectAsStateWithLifecycle(initialValue = null)
+            VyberObrazkuProMesto(
+                ulozenaAdresa = adresa,
+                onVybrano = { uri -> obrazekVm.uloz(mestoId, uri.toString()) }
+            )
+        }
+    }
 }
 
 @Composable
@@ -41,7 +53,8 @@ private fun DetailObsah(
     mesto: Mesto?,
     pocasi: MeteoZaznam?,
     onZpet: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    obrazek: @Composable () -> Unit = {}
 ) {
     Scaffold(modifier = modifier) { insety ->
         Column(modifier = Modifier.padding(insety).padding(16.dp)) {
@@ -64,6 +77,7 @@ private fun DetailObsah(
                 Text(stringResource(R.string.detail_vitr, pocasi.rychlostVetruKmH))
                 Text(stringResource(R.string.detail_cas_mereni, pocasi.cas.format(formatCasu)))
             }
+            obrazek()
             Button(onClick = onZpet, modifier = Modifier.padding(top = 24.dp)) {
                 Text(stringResource(R.string.zpet))
             }
