@@ -1,0 +1,7 @@
+# V release se ladicí logy odstraní: obsahují jména měst a adresy obrázků, které do Logcatu na zařízení nepatří.
+-assumenosideeffects class android.util.Log {
+    public static int v(...);
+    public static int d(...);
+    public static int i(...);
+    public static int w(...);
+}
