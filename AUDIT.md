@@ -7,7 +7,7 @@ a `git log -p --all`, sloučený manifest release varianty
 
 | # | Bod | Nález | Závažnost | Oprava | Stav |
 |---|---|---|---|---|---|
-| 1 | Tajemství v kódu | `git grep -i -E "api[_-]?key\|secret\|password\|token\|Bearer "` nic nenajde. Open-Meteo klíč nepotřebuje. | N/A | – | prošlo |
+| 1 | Tajemství v kódu | `git grep -i -E "api[_-]?key\|secret\|password\|token\|Bearer "` nic nenajde. Open-Meteo klíč nepotřebuje. Smyšlený klíč z cvičení 13.2 je jen v `local.properties` (ignorovaný, v historii nikdy nebyl), v kódu se na něj odkazuje výhradně `BuildConfig.METEO_API_KLIC`; v debug logu OkHttp je hlavička zamaskovaná (`redactHeader`). | N/A | – | prošlo |
 | 2 | Tajemství v historii Gitu | `git log -p --all` bez nálezu, `git log -- local.properties` nevypíše nic, `.gitignore` obsahuje `/local.properties`. | N/A | – | prošlo |
 | 3 | Exportované komponenty | Release manifest: `MainActivity` exported (LAUNCHER – zamýšlený vstup). `MestaProvider` (`app/src/main/AndroidManifest.xml`) a `FileProvider` jsou `exported="false"`, `file_paths.xml` zpřístupňuje jen `files/export/`. `InitializationProvider` false. Z knihoven exported jen `SystemJobService` (oprávnění `BIND_JOB_SERVICE`, má jen systém) a `DiagnosticsReceiver`, `ProfileInstallReceiver` (oprávnění `DUMP`, jen systém a adb); ostatní služby a přijímače knihoven false. `adb shell content query` na `MestaProvider` skončí `SecurityException … not exported`. | nízká | – | prošlo |
 | 4 | Intent redirection | Žádné `getParcelableExtra` ani spouštění intentu z extra hodnoty. Jediná aktivita nepřijímá data z intentů. | N/A | – | netýká se |
@@ -32,6 +32,19 @@ a `git log -p --all`, sloučený manifest release varianty
 Mimo seznam je z lekce 13 zapnutý R8 v release (`optimization { enable = true }`) a `network_security_config.xml`
 s `cleartextTrafficPermitted="false"`: dočasné `http://` skončí `UnknownServiceException: CLEARTEXT communication … not
 permitted by network security policy` a aplikace ukáže chybu, ne pád (`82421f6`).
+
+## Proč to stále není bezpečné (cvičení 13.2)
+
+Smyšlený klíč `demo-neni-to-pravy-klic-1234567890` jsem přesunul do `local.properties` a do aplikace ho přenáší
+`buildConfigField` jako `BuildConfig.METEO_API_KLIC`. Tím jsem vyřešil Git: `local.properties` je v `.gitignore`,
+`git log --all -- local.properties` nic nevypíše a kdo si repozitář naklonuje, sestaví projekt s prázdným klíčem.
+Nevyřešil jsem ale APK: v release APK sestaveném s R8 je klíč pořád čitelný – po rozbalení
+`app-release-unsigned.apk` ho `grep -a -o "demo-neni-to-pravy-klic-[0-9]*" classes*.dex` najde v `classes.dex`
+jako `demo-neni-to-pravy-klic-1234567890`. Obfuskace nepomůže, protože R8 přejmenovává třídy, metody a pole, ale
+řetězcové konstanty nechává beze změny, jinak by aplikace nefungovala. Klíč navíc stejně odejde v hlavičce každého
+požadavku, takže ho kdokoli přečte i z provozu na vlastním zařízení. Jediné skutečné řešení je klíč do aplikace
+vůbec nedávat: nechat ho na vlastním serveru, který s API mluví za aplikaci, a aplikaci dávat jen krátkodobé tokeny
+navázané na uživatele.
 
 ## Co bych doplnil v produkci
 

@@ -36,10 +36,18 @@ object SitModul {
     fun poskytniKlienta(): OkHttpClient = OkHttpClient.Builder()
         .connectTimeout(10, TimeUnit.SECONDS)
         .readTimeout(15, TimeUnit.SECONDS)
+        .addInterceptor { retez ->
+            // Open-Meteo klíč nepotřebuje; hlavička jen ukazuje, jak se klíč z local.properties dostane do požadavku.
+            val pozadavek = retez.request().newBuilder().apply {
+                if (BuildConfig.METEO_API_KLIC.isNotBlank()) header("X-Api-Klic", BuildConfig.METEO_API_KLIC)
+            }.build()
+            retez.proceed(pozadavek)
+        }
         .apply {
             if (BuildConfig.DEBUG) {
                 addInterceptor(HttpLoggingInterceptor().apply {
                     level = HttpLoggingInterceptor.Level.BODY
+                    redactHeader("X-Api-Klic")
                 })
             }
         }

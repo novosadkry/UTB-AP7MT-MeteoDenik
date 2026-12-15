@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
@@ -5,6 +7,11 @@ plugins {
     alias(libs.plugins.ksp)
     alias(libs.plugins.room)
     alias(libs.plugins.hilt)
+}
+
+val localProperties = Properties().apply {
+    val soubor = rootProject.file("local.properties")
+    if (soubor.exists()) soubor.inputStream().use { load(it) }
 }
 
 android {
@@ -21,6 +28,7 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        buildConfigField("String", "METEO_API_KLIC", "\"${localProperties.getProperty("meteoApiKlic") ?: ""}\"")
     }
 
     buildTypes {
