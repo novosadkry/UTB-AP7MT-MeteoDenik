@@ -54,3 +54,42 @@ navázané na uživatele.
    (Credential Manager, krátkodobé tokeny), ne vlastní ukládání hesel.
 3. **Play Integrity API.** Verdikt o neupravené aplikaci a certifikovaném zařízení ověřovaný na serveru; bez serveru
    by to byla jen další podmínka v kódu, kterou útočník přepíše.
+
+## Cvičení 13.6 – pět zranitelností
+
+Kód ze zadání počítá s `PrihlasovaciApi` a `NapovedaActivity`, které MeteoDeník nemá, proto ho do aplikace
+nevkládám; opravy jsou uvedené jako kód přímo tady.
+
+1. **Tajemství v kódu.** `ApiKonfigurace.PARTNERSKY_KLIC` je řetězcová konstanta, takže je čitelná v každém APK
+   (R8 řetězce nemění) a je v historii Gitu. **Dopad:** kdokoli s APK používá partnerský klíč na náš účet. **Oprava:**
+   klíč zneplatnit a vydat nový; nový přes `local.properties` a `buildConfigField` (vyřeší jen Git, viz 13.2),
+   skutečně bezpečně jen na vlastním serveru.
+2. **Exportovaná komponenta.** `NapovedaActivity` má `exported="true"` bez důvodu. **Dopad:** kterákoli aplikace ji
+   spustí s vlastním extra `url` (viz bod 5). **Oprava:** `android:exported="false"`, protože ji spouští jen
+   MeteoDeník.
+3. **Síťová konfigurace.** `cleartextTrafficPermitted="true"` a důvěra v `<certificates src="user" />`. **Dopad:**
+   nešifrovaný provoz čte a mění kdokoli ve stejné Wi-Fi a uživatelem (nebo malwarem s jeho svolením) přidaný
+   certifikát umožní odposlech i HTTPS. **Oprava:**
+   ```xml
+   <base-config cleartextTrafficPermitted="false">
+       <trust-anchors>
+           <certificates src="system" />
+       </trust-anchors>
+   </base-config>
+   ```
+4. **Logování.** `Log.d("Prihlaseni", "Uživatel $email přihlášen, token = $token")` zapíše e-mail a přístupový
+   token do Logcatu, ze kterého je vytáhne bug report nebo cokoli s přístupem k logům. **Dopad:** převzetí účtu.
+   **Oprava:** řádek smazat (nebo logovat jen „přihlášení proběhlo“) a v release logy odstranit pravidlem R8
+   `-assumenosideeffects class android.util.Log { … }`, jak to MeteoDeník dělá v `keepRules/meteodenik.keep`.
+5. **WebView.** Zapnutý JavaScript + `addJavascriptInterface(Most(), "AndroidMost")` + URL z intentu. **Dopad:**
+   cizí aplikace spustí exportovanou aktivitu se svou stránkou a jejím JavaScriptem zavolá
+   `AndroidMost.vratUlozenyToken()` – ukradne token jedním řádkem. **Oprava:**
+   ```kotlin
+   val web = WebView(this)
+   web.settings.javaScriptEnabled = false          // nápověda je statický text
+   web.loadUrl("https://meteodenik.example/napoveda") // URL volí aplikace, ne intent
+   // žádný addJavascriptInterface; když je komunikace nutná, WebMessagePort
+   ```
+
+**Šestý problém navíc:** `android:allowBackup="true"` pošle data aplikace (včetně uloženého tokenu) do zálohy.
+Oprava `android:allowBackup="false"`, stejně jako u MeteoDeníku v nálezu Z1.
