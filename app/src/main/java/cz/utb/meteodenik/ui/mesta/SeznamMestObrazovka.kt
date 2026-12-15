@@ -2,6 +2,7 @@ package cz.utb.meteodenik.ui.mesta
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -29,6 +30,7 @@ import cz.utb.meteodenik.prace.Planovac
 @Composable
 fun SeznamMestObrazovka(
     onMestoKliknuto: (Int) -> Unit,
+    onProviderTest: () -> Unit,
     viewModel: MestaViewModel = hiltViewModel()
 ) {
     val stav by viewModel.uiState.collectAsStateWithLifecycle()
@@ -57,7 +59,7 @@ fun SeznamMestObrazovka(
                     }
                 }
             }
-            Row(
+            FlowRow(
                 modifier = Modifier.padding(horizontal = 16.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
@@ -66,6 +68,9 @@ fun SeznamMestObrazovka(
                 }
                 Button(onClick = { Planovac.aktualizujHned(context) }) {
                     Text(stringResource(R.string.akce_aktualizovat_hned))
+                }
+                TextButton(onClick = onProviderTest) {
+                    Text(stringResource(R.string.provider_titulek))
                 }
             }
             PridatMesto(

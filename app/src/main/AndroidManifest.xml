@@ -33,6 +33,13 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <!-- Dotaz z adb shell content query na content://cz.utb.meteodenik.provider/mesta skončí:
+             SecurityException: Permission Denial: opening provider cz.utb.meteodenik.data.MestaProvider from (null) (pid=…, uid=2000) that is not exported from UID … -->
+        <provider
+            android:name=".data.MestaProvider"
+            android:authorities="cz.utb.meteodenik.provider"
+            android:enabled="true"
+            android:exported="false" />
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"

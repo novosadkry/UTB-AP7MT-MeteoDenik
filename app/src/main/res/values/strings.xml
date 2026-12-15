@@ -77,4 +77,10 @@
     <string name="export_selhal">Export se nepovedl</string>
     <string name="vyber_obrazek">Vybrat obrázek města</string>
     <string name="obrazek_mesta">Obrázek města</string>
+    <string name="provider_titulek">Provider</string>
+    <string name="provider_vsechna">Všechna města</string>
+    <string name="provider_mesto_2">Město č. 2</string>
+    <string name="provider_neznama">Neznámá cesta</string>
+    <string name="provider_radek">%1$d: %2$s (%3$.1f °C)</string>
+    <string name="provider_radek_bez">%1$d: %2$s (bez měření)</string>
 </resources>

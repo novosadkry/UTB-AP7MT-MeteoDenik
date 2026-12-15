@@ -6,4 +6,7 @@ import kotlinx.serialization.Serializable
 data object Seznam
 
 @Serializable
+data object ProviderTest
+
+@Serializable
 data class Detail(val mestoId: Int)
