@@ -21,6 +21,8 @@ import java.io.IOException
 fun TlacitkoExportCsv(mesta: List<MestoSPocasim>) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
+    val nadpisNabidky = stringResource(R.string.export_chooser)
+    val textChyby = stringResource(R.string.export_selhal)
 
     IconButton(onClick = {
         scope.launch {
@@ -32,10 +34,10 @@ fun TlacitkoExportCsv(mesta: List<MestoSPocasim>) {
                 }
             }
             if (uri == null) {
-                Toast.makeText(context, R.string.export_selhal, Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, textChyby, Toast.LENGTH_SHORT).show()
             } else {
                 context.startActivity(
-                    Intent.createChooser(CsvExport.sdilejIntent(uri), context.getString(R.string.export_chooser))
+                    Intent.createChooser(CsvExport.sdilejIntent(uri), nadpisNabidky)
                 )
             }
         }

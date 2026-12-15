@@ -16,7 +16,7 @@ object CsvExport {
         val slozka = File(context.filesDir, PODSLOZKA).apply { mkdirs() }
         val soubor = File(slozka, JMENO_SOUBORU)
         soubor.bufferedWriter(Charsets.UTF_8).use { out ->
-            out.write("﻿") // BOM, jinak český Excel přečte UTF-8 jako Windows-1250
+            out.write("\uFEFF") // BOM, jinak český Excel přečte UTF-8 jako Windows-1250
             out.write("id${ODDELOVAC}mesto${ODDELOVAC}teplota\n")
             mesta.forEach { (mesto, pocasi) ->
                 val teplota = pocasi?.teplotaC?.toString()?.replace('.', ',') ?: ""
